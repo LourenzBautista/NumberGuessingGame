@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Number Guessing Game</title>
+</head>
+<body>
+  <h1>Number Guessing Game</h1>
+  <p>Try to guess the number between 1 and 100.</p>
+
+  <script>
+    // Generate a secret number between 1 and 100
+    const secretNumber = Math.floor(Math.random() * 100) + 1;
+    console.log("Secret Number (for testing):", secretNumber);
+
+    let guess = null;
+    let attempts = 0;
+
+    while (guess !== secretNumber) {
+      const input = prompt("Guess a number between 1 and 100:");
+
+      // If user clicks cancel
+      if (input === null) {
+        alert("Game cancelled.");
+        break;
+      }
+
+      // Convert to number
+      guess = Number(input);
+      attempts++;
+
+      // Validate input
+      if (Number.isNaN(guess) || guess < 1 || guess > 100) {
+        alert("Please enter a valid number between 1 and 100.");
+        continue;
+      }
+
+      // Compare guess
+      if (guess === secretNumber) {
+        alert(
+          "Correct! 🎉 You guessed the number in " + attempts + " attempts."
+        );
+        const again = confirm("Play again?");
+        if (again) {
+          location.reload();
+        }
+        break;
+      } else if (guess > secretNumber) {
+        alert("Too high! Try again.");
+      } else {
+        alert("Too low! Try again.");
+      }
+    }
+  </script>
+</body>
+</html>
